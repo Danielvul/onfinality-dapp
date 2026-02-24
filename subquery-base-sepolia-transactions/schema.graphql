@@ -1,0 +1,9 @@
+type Transaction @entity {
+  id: ID! # Transaction hash
+  blockHeight: BigInt!
+  from: String!
+  to: String
+  value: BigInt!
+  gasPrice: BigInt
+  timestamp: BigInt
+}

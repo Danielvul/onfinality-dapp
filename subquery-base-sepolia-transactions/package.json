@@ -1,0 +1,37 @@
+{
+  "name": "base-sepolia-subquery",
+  "version": "0.0.1",
+  "description": "SubQuery project for indexing Base Sepolia testnet data",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "subql build",
+    "codegen": "subql codegen",
+    "start:docker": "docker compose pull && docker compose up --remove-orphans",
+    "dev": "subql build && docker compose pull && docker compose up --remove-orphans",
+    "prepack": "rm -rf dist && npm run build",
+    "test": "subql build && subql-node-ethereum test"
+  },
+  "homepage": "https://github.com/subquery/ethereum-subql-starter",
+  "repository": "github:subquery/ethereum-subql-starter",
+  "files": [
+    "dist",
+    "schema.graphql",
+    "project.ts"
+  ],
+  "author": "OnFinality",
+  "license": "MIT",
+  "devDependencies": {
+    "@subql/cli": "^5.4.0",
+    "@subql/testing": "^2.2.4",
+    "@subql/common-ethereum": "^4.4.1",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "@subql/node-ethereum": "^5.2.1",
+    "@subql/types-ethereum": "^3.12.2",
+    "assert": "^2.1.0"
+  },
+  "exports": {
+    "chaintypes": "./src/chaintypes.ts"
+  }
+}
